@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0f5"/>
+      <stop offset="100%" stop-color="#f5d0fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg6)"/>
+  <circle cx="260" cy="200" r="24" fill="#f472b6" opacity="0.5"/>
+  <circle cx="530" cy="170" r="30" fill="#ec4899" opacity="0.4"/>
+  <circle cx="620" cy="280" r="18" fill="#f472b6" opacity="0.5"/>
+  <circle cx="190" cy="310" r="22" fill="#db2777" opacity="0.35"/>
+  <path d="M400 320 C335 265 265 215 265 160 C265 120 298 92 336 92 C365 92 388 109 400 132 C412 109 435 92 464 92 C502 92 535 120 535 160 C535 215 465 265 400 320 Z" fill="#db2777"/>
+  <text x="400" y="420" text-anchor="middle" font-family="Georgia, serif" font-size="42" font-weight="bold" fill="#701a75">Achraf &amp; Maissa</text>
+  <text x="400" y="468" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#86198f">Our Cherry Blossom Promise 🌸</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe4ec"/>
+      <stop offset="100%" stop-color="#fbcfe8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="400" cy="250" r="145" fill="#fff" opacity="0.55"/>
+  <circle cx="650" cy="110" r="45" fill="#f472b6" opacity="0.25"/>
+  <circle cx="130" cy="480" r="70" fill="#ec4899" opacity="0.18"/>
+  <path d="M400 325 C345 275 280 230 280 180 C280 145 310 120 345 120 C370 120 390 135 400 155 C410 135 430 120 455 120 C490 120 520 145 520 180 C520 230 455 275 400 325 Z" fill="#ec4899" opacity="0.85"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="42" font-weight="bold" fill="#831843">Maissa ✨</text>
+  <text x="400" y="470" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#9d174d">My Sunshine in China 🇨🇳</text>
+</svg>

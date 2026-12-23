@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#4c0519"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg4)"/>
+  <rect x="170" y="135" width="460" height="220" rx="20" fill="#0f172a" stroke="#f472b6" stroke-width="3"/>
+  <text x="205" y="195" font-family="monospace" font-size="22" fill="#f472b6">// Achraf's Midnight Commit</text>
+  <text x="205" y="240" font-family="monospace" font-size="22" fill="#fde047">const heart = "Maissa";</text>
+  <text x="205" y="285" font-family="monospace" font-size="22" fill="#86efac">console.log("I love you!");</text>
+  <text x="400" y="435" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="bold" fill="#ffe4e6">Debugging at Midnight</text>
+  <text x="400" y="478" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#fda4af">Coffee, Code &amp; Missing You ☕💖</text>
+</svg>

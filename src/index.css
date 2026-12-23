@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #fff1f5 0%, #ffe4ec 48%, #fdf2f8 100%);
+  --card-bg: rgba(255, 255, 255, 0.82);
+  --card-border: rgba(244, 114, 182, 0.25);
+  --text-primary: #4a192c;
+  --text-secondary: #83425c;
+  --accent: #ec4899;
+  --accent-strong: #db2777;
+  --accent-soft: rgba(236, 72, 153, 0.12);
+  --heart-color: #f472b6;
+  --badge-bg: #fce7f3;
+  --badge-text: #be185d;
+  --input-bg: rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="midnight-lavender"] {
+  --bg-gradient: linear-gradient(135deg, #1b1128 0%, #2a183b 50%, #19132e 100%);
+  --card-bg: rgba(38, 22, 58, 0.82);
+  --card-border: rgba(244, 114, 182, 0.28);
+  --text-primary: #fdf2f8;
+  --text-secondary: #e2b8d6;
+  --accent: #f472b6;
+  --accent-strong: #ec4899;
+  --accent-soft: rgba(244, 114, 182, 0.18);
+  --heart-color: #f9a8d4;
+  --badge-bg: rgba(236, 72, 153, 0.22);
+  --badge-text: #fbcfe8;
+  --input-bg: rgba(27, 17, 40, 0.85);
+}
+
+[data-theme="sunset-rose"] {
+  --bg-gradient: linear-gradient(135deg, #fff5f0 0%, #ffe4d6 50%, #ffe8f0 100%);
+  --card-bg: rgba(255, 255, 255, 0.84);
+  --card-border: rgba(251, 113, 133, 0.28);
+  --text-primary: #4c1d24;
+  --text-secondary: #8c434d;
+  --accent: #f43f5e;
+  --accent-strong: #e11d48;
+  --accent-soft: rgba(244, 63, 94, 0.12);
+  --heart-color: #fb7185;
+  --badge-bg: #ffe4e6;
+  --badge-text: #be123c;
+  --input-bg: rgba(255, 255, 255, 0.94);
+}
+
+[data-theme="matcha-cream"] {
+  --bg-gradient: linear-gradient(135deg, #f4f9f4 0%, #e9f5ec 50%, #fff0f5 100%);
+  --card-bg: rgba(255, 255, 255, 0.86);
+  --card-border: rgba(110, 170, 135, 0.3);
+  --text-primary: #1f3a2c;
+  --text-secondary: #4e705c;
+  --accent: #e11d74;
+  --accent-strong: #be185d;
+  --accent-soft: rgba(225, 29, 116, 0.1);
+  --heart-color: #f472b6;
+  --badge-bg: #fce7f3;
+  --badge-text: #9d174d;
+  --input-bg: rgba(255, 255, 255, 0.94);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.45s ease, color 0.3s ease;
+}
+
+.font-serif-romantic {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.love-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 36px -12px rgba(219, 39, 119, 0.14);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.love-input {
+  background: var(--input-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.love-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(var(--sway, 35px)) scale(1.15) rotate(var(--rot, 20deg));
+    opacity: 0;
+  }
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: -48px;
+  pointer-events: none;
+  z-index: 5;
+  animation: floatUp linear infinite;
+  color: var(--heart-color);
+  filter: drop-shadow(0 2px 6px rgba(236, 72, 153, 0.28));
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.animate-heartbeat {
+  animation: pulseSoft 1.8s ease-in-out infinite;
+}
+
+@keyframes burstFly {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, -120px))) scale(1.35) rotate(var(--brot, 15deg));
+    opacity: 0;
+  }
+}
+
+.burst-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 60;
+  animation: burstFly 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
