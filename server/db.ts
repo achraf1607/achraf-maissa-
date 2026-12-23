@@ -1,32 +1,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
+import type { DatabaseSync as DatabaseSyncType } from 'node:sqlite';
 import { Pool } from 'pg';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
-const UPLOADS_DIR = path.resolve(process.cwd(), 'uploads');
-
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-}
-if (!fs.existsSync(UPLOADS_DIR)) {
-  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
-}
 
 export const isPostgres = Boolean(process.env.DATABASE_URL);
 
 let pgPool: Pool | null = null;
-let sqliteDb: DatabaseSync | null = null;
+let sqliteDb: DatabaseSyncType | null = null;
 
 if (isPostgres) {
   pgPool = new Pool({
     connectionString: process.env.DATABASE_URL,
     ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false },
   });
-} else {
-  sqliteDb = new DatabaseSync(path.join(DATA_DIR, 'love.db'));
-  sqliteDb.exec('PRAGMA journal_mode = WAL;');
-  sqliteDb.exec('PRAGMA foreign_keys = ON;');
 }
 
 function toPgParams(sql: string): string {
@@ -146,7 +134,16 @@ export async function initDatabase(): Promise<void> {
       );
     `);
   } else {
-    sqliteDb!.exec(`
+    if (!sqliteDb) {
+      if (!fs.existsSync(DATA_DIR)) {
+        fs.mkdirSync(DATA_DIR, { recursive: true });
+      }
+      const { DatabaseSync } = await import('node:sqlite');
+      sqliteDb = new DatabaseSync(path.join(DATA_DIR, 'love.db'));
+      sqliteDb.exec('PRAGMA journal_mode = WAL;');
+      sqliteDb.exec('PRAGMA foreign_keys = ON;');
+    }
+    sqliteDb.exec(`
       CREATE TABLE IF NOT EXISTS settings (
         key TEXT PRIMARY KEY,
         value TEXT NOT NULL

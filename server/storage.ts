@@ -13,9 +13,6 @@ const supabase = hasSupabaseStorage
   : null;
 
 const UPLOADS_DIR = path.resolve(process.cwd(), 'uploads');
-if (!fs.existsSync(UPLOADS_DIR)) {
-  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
-}
 
 let bucketChecked = false;
 
@@ -49,6 +46,9 @@ export async function saveUploadedFile(file: Express.Multer.File): Promise<strin
   }
 
   // Local fallback
+  if (!fs.existsSync(UPLOADS_DIR)) {
+    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+  }
   const dest = path.join(UPLOADS_DIR, safeName);
   fs.writeFileSync(dest, file.buffer);
   return `/uploads/${safeName}`;
